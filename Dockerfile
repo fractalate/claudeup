@@ -13,4 +13,8 @@ RUN apt-get update \
 
 WORKDIR /root
 
-RUN curl -fsSL https://claude.ai/install.sh | bash
+RUN curl -fsSL https://claude.ai/install.sh | HOME=/ bash
+
+RUN echo 'export PATH="/.local/bin:$PATH"' >> /etc/profile
+
+CMD ["bash", "-l"]
