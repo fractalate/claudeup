@@ -27,9 +27,14 @@ fi
 CLAUDEUP_HOME_DIR_PATH="$(realpath "$CLAUDEUP_HOME_DIR")"
 PROJECT_PATH="$(realpath $1)"
 PROJECT_NAME="$(basename "$PROJECT_PATH")"
+CLAUDEUP_CONTAINER_IMAGE=localhost/claudeup:latest
+
+if [ -f "$PROJECT_PATH/.claudeup" ]; then
+    . "$PROJECT_PATH/.claudeup"
+fi
 
 exec "$CONTAINER_RUNTIME" run --rm -ti \
     -v "$CLAUDEUP_HOME_DIR_PATH:/root:rw" \
     -v "$PROJECT_PATH:/root/$PROJECT_NAME:rw" \
     -w "/root/$PROJECT_NAME" \
-    claudeup
+    "$CLAUDEUP_CONTAINER_IMAGE"
